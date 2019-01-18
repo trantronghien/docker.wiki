@@ -16,3 +16,17 @@ ex: docker cp ./anlys.txt ubuntu-test:/
 docker exec -it <container-name> <cmd>
 ex: docker exec -it ubuntu-test /bin/bash or docker exec -it ubuntu-test npm start
 ```
+
+## xem list container 
+```
+chạy background:   docker ps 
+tất cả:   docker ps -a
+```
+## start/stop container 
+```
+docker start/stop <container name or id container>
+```
+## Xóa container
+```
+docker rm <container name or id container>
+```
