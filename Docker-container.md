@@ -10,3 +10,9 @@ docker cp <patch local copy> <container-name>:/<file-name>
 
 ex: docker cp ./anlys.txt ubuntu-test:/
 ```
+
+## Truy cập vào container
+```
+docker exec -it <container-name> <cmd>
+ex: docker exec -it ubuntu-test /bin/bash or docker exec -it ubuntu-test npm start
+```
