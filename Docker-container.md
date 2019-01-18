@@ -11,6 +11,14 @@ docker cp <patch local copy> <container-name>:/<file-name>
 ex: docker cp ./anlys.txt ubuntu-test:/
 ```
 
+## Tự động đồng bộ data giữa host và container
+```
+docker run  -p  <port-local>:<port-container> -d -v <container-dir> <host-dir>  php -S 0.0.0.0:9000
+-v: volume
+-d: background
+ex:  docker run  -p  8080:9000 -d -v $(pwd):/var/www/html project/php  php -S 0.0.0.0:9000
+```
+
 ## Truy cập vào container
 ```
 docker exec -it <container-name> <cmd>
