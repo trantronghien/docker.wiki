@@ -6,6 +6,11 @@ EXPOSE: cổng mặc định
 ex: EXPOSE 8080
 VOLUME: 
 ex: VOLUME /bin/bash
+CMD: dùng để truyền một lệnh của Linux mỗi khi thực hiện khởi tạo một container từ image 
+ex: CMD ["curl", "ipinfo.io"]
+RUN: Dùng để chạy một lệnh nào đó khi build image
+ex: RUN apt-get update
+...
 ```
 ## Build Image 
 ```
