@@ -1,6 +1,7 @@
 ## Build Image 
 ```
-docker build .
+docker build -f <file-name docker file> -t <image--name> .
+ex: docker build -f dockerfiles/Dockerfile.debug -t myapp_debug .
 ```
 ## run Image 
 ```
