@@ -1,3 +1,11 @@
+## khởi chạy 1 container
+```
+docker run -it --name <ten_container> ubuntu <cmd_container>
+or
+docker run -d ubuntu /bin/bash
++ với -d container run background 
+```
+
 ## xem list container 
 ```
 chạy background:   docker ps 
