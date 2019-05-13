@@ -18,7 +18,10 @@ docker start/stop <container name or id container>
 ## Xóa container
 ```
 docker rm <container name or id container>
+or
+docker rm -f <container name or id container>
 ```
++ với `-f` để xóa container đang chạy
 
 ## Xem các thay đổi trên container
 ``` docker diff {container_name} ```
