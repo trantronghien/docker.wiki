@@ -3,8 +3,8 @@
 docker run -it --name <ten_container> ubuntu <cmd_container>
 or
 docker run -d ubuntu /bin/bash
-+ với -d container run background 
 ```
++ với ```-d``` container run background 
 
 ## xem list container 
 ```
