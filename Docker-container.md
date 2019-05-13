@@ -1,3 +1,23 @@
+## xem list container 
+```
+chạy background:   docker ps 
+tất cả:   docker ps -a
+```
+## start/stop container 
+```
+docker start/stop <container name or id container>
+```
+## Xóa container
+```
+docker rm <container name or id container>
+```
+
+## Xem các thay đổi trên container
+``` docker diff {container_name} ```
+## Đổi tên
+```docker rename {old_container_name} {new_container_name}```
+
+
 ## Copy file Từ docker container qua local
 ```
 docker cp <container-name>:/<file-name> <patch local copy> 
@@ -24,22 +44,3 @@ ex:  docker run  -p  8080:9000 -d -v $(pwd):/var/www/html project/php  php -S 0.
 docker exec -it <container-name> <cmd>
 ex: docker exec -it ubuntu-test /bin/bash or docker exec -it ubuntu-test npm start
 ```
-
-## xem list container 
-```
-chạy background:   docker ps 
-tất cả:   docker ps -a
-```
-## start/stop container 
-```
-docker start/stop <container name or id container>
-```
-## Xóa container
-```
-docker rm <container name or id container>
-```
-
-## Xem các thay đổi trên container
-``` docker diff {container_name} ```
-## Đổi tên
-```docker rename {old_container_name} {new_container_name}```
