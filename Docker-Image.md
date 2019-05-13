@@ -27,3 +27,25 @@ ex: docker run --rm -d -p 3000:3000 docker-express:latest
 -d: chạy background
 ```
 
+## Hiện thị ds image
+```
+docker images
+```
+
+## Pull một image từ Docker Hub
+```
+docker pull {image_name}
+```
+## xóa Image 
+```
+docker rmi {image_id/name}
+```
+## Save image thành file .tar
+```
+docker save {image_name} > {/host_path/new_image.tar}
+```
+
+## Tạo một image mới từ file .tar
+```
+cat musashi.tar | docker import - {new_image_name}:latest
+```
