@@ -38,3 +38,8 @@ docker start/stop <container name or id container>
 ```
 docker rm <container name or id container>
 ```
+
+## Xem các thay đổi trên container
+``` docker diff {container_name} ```
+## Đổi tên
+```docker rename {old_container_name} {new_container_name}```
