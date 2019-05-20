@@ -38,3 +38,6 @@ ENTRYPOINT ["/usr/sbin/httpd"]
 #chạy terminate
 CMD ["-D", "FOREGROUND"]
 ```
+
+## Build image từ docker file.
++ sử dụng lệnh ```docker build -t <ten_image> .``` với -t là `tag` tên image
