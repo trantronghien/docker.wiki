@@ -1,15 +1,27 @@
 ## Một command của Dockerfile:
-+ FROM: Là base image để chúng ta tiến hành build một image mới. Command này phải được đặt trên cùng của Dockerfile
-+ MAINTAINER: Command này là tùy chọn, có thể có hoặc không. Nó chưa thông tin của người tiến hành xây dựng lên images.
-+ RUN: Sử dụng khi muốn thực thi một command trong quá trình build image
-+ COPY: Copy một file từ host machine tới docker image. Có thể sử dụng URL cho tệp tin cần copy, khi đó docker sẽ tiến hành tải tệp tin đó đến thư mục đích.
-+ ENV: Định nghĩa các biến môi trường
-+ CMD: Sử dụng khi muốn thực thi (execute) một command trong quá trình build một container mới từ docker image
-+ ENTRYPOINT: Định nghĩa những command mặc định, cái mà sẽ được chạy khi container running.
-+ WORKDIR: Định nghĩa directory cho CMD
-+ USER: Đặt user hoặc UID cho container được tạo bởi image
-+ VOLUME: Cho phép truy cập / liên kết thư mục giữa các container và máy chủ (host machine)
-+ ADD: 
+### FROM: 
++ Là base image để chúng ta tiến hành build một image mới. Command này phải được đặt trên cùng của Dockerfile
+### MAINTAINER: 
++ Command này là tùy chọn, có thể có hoặc không. Nó chưa thông tin của người tiến hành xây dựng lên images.
+### RUN: 
++ Sử dụng khi muốn thực thi một command trong quá trình build image
+### COPY:
++ Copy một file từ host machine tới docker image. Có thể sử dụng URL cho tệp tin cần copy, khi đó docker sẽ tiến hành tải tệp tin đó đến thư mục đích.
+### ENV: 
++ Định nghĩa các biến môi trường
+### CMD: 
++ Sử dụng khi muốn thực thi (execute) một command trong quá trình build một container mới từ docker image
+### ENTRYPOINT: 
++ Định nghĩa những command mặc định, cái mà sẽ được chạy khi container running.
+### WORKDIR:
++ Định nghĩa directory cho CMD
+### USER:
++ Đặt user hoặc UID cho container được tạo bởi image
+### VOLUME:
++ Cho phép truy cập / liên kết thư mục giữa các container và máy chủ (host machine)
+### ADD:
++ Giống lệnh copy nhưng có thể copy từ url
+
 ### example: 
 ```
 # xây dựng image mới từ image centos:latest (CENTOS 7)
