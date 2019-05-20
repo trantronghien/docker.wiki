@@ -1,8 +1,8 @@
-# remove all volume  
+### remove all volume  
 docker volume prune
-# xem tất cả 
+### xem tất cả 
 docker volume ps 
-# thông tin volume container
+### thông tin volume container
  docker volume inspect <container-name>
-# tạo volume
+### tạo volume
 docker volume create <container-name>
