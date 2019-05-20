@@ -1,26 +1,53 @@
 ## Một command của Dockerfile:
 ### FROM: 
 + Là base image để chúng ta tiến hành build một image mới. Command này phải được đặt trên cùng của Dockerfile
++ ex: `FROM ubuntu`
+
 ### MAINTAINER: 
-+ Command này là tùy chọn, có thể có hoặc không. Nó chưa thông tin của người tiến hành xây dựng lên images.
-### RUN: 
++ Command này là tùy chọn, có thể có hoặc không. Nó chưa thông tin của người tiến hành xây dựng lên images. 
++ ex: `MAINTAINER trantronghien@gmail.com`
+### RUN:
 + Sử dụng khi muốn thực thi một command trong quá trình build image
++ ex: `RUN apt-get update
+RUN apt-get install curl -y`
+
 ### COPY:
 + Copy một file từ host machine tới docker image. Có thể sử dụng URL cho tệp tin cần copy, khi đó docker sẽ tiến hành tải tệp tin đó đến thư mục đích.
-### ENV: 
+cú pháp: `COPY <src>... <dest> hoặc COPY ["<src>",... "<dest>"]`
+++ src: có thể khai báo nhiều file, thư mục, có thể sử dụng các ký hiệu như *,?,...
+++ dest: phải là đường dẫn tuyệt đối hoặc có quan hệ với chỉ thị WORKDIR
++ ex: `COPY ./ /var/www/html`
+
+### ENV:
 + Định nghĩa các biến môi trường
++ cu pháp: `ENV <key> <value>`
+
 ### CMD: 
 + Sử dụng khi muốn thực thi (execute) một command trong quá trình build một container mới từ docker image
++ ex: `CMD ["curl", "ipinfo.io"]`
 ### ENTRYPOINT: 
 + Định nghĩa những command mặc định, cái mà sẽ được chạy khi container running.
 ### WORKDIR:
 + Định nghĩa directory cho CMD
++ ex: `WORKDIR /path/to/workdir`
 ### USER:
 + Đặt user hoặc UID cho container được tạo bởi image
++ ex: `USER daemon`
++ Set username hoặc UID để chạy các lệnh RUN, CMD, ENTRYPOINT trong dockerfiles.
+
 ### VOLUME:
 + Cho phép truy cập / liên kết thư mục giữa các container và máy chủ (host machine)
++ ex: `VOLUME ["/data"]`
++ mount thư mục từ máy host và container. Tương tự option -v khi tạo container.
++ Thư mục chưa volumes là /var/lib/docker/volumes/. Ứng với mỗi container sẽ có các thư mục con nằm trong thư mục này. Tìm thư mục chưa Volumes của container sad_euclid:
 ### ADD:
 + Giống lệnh copy nhưng có thể copy từ url
+ex:
+```
+ADD http://example.com/big.tar.xz /usr/src/things/
+RUN tar -xJf /usr/src/things/big.tar.xz -C /usr/src/things
+RUN make -C /usr/src/things all
+```
 
 ### example: 
 ```
