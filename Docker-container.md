@@ -2,9 +2,10 @@
 ```
 docker run -it --name <ten_container> ubuntu <cmd_container>
 or
-docker run -d ubuntu /bin/bash
+docker run -p 8080:8671 -d ubuntu /bin/bash
 ```
 + với ```-d``` container run background 
++ với `-p <port_host_machine>:<port_run_in_conntainer>` chỉ định port khi run container
 
 ## xem list container 
 ```
