@@ -55,4 +55,9 @@ ex:  docker run  -p  8080:9000 -d -v $(pwd):/var/www/html project/php  php -S 0.
 ```
 docker exec -it <container-name> <cmd>
 ex: docker exec -it ubuntu-test /bin/bash or docker exec -it ubuntu-test npm start
+ex 2: docker exec -u root -it jenkins bash  -- truy cập bash vs user root
 ```
+ +  -i, --interactive          Keep STDIN open even if not attached
+ +   -t, --tty                  Allocate a pseudo-TTY
+ + -u, --user string          Username or UID (format:
+                            <name|uid>[:<group|gid>])
