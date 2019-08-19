@@ -45,7 +45,7 @@ docker rmi {image_id/name}
 ```
 docker save {image_name} > {/host_path/new_image.tar}
 ```
-## extract image từ file .tar
+## Extract image từ file .tar
 `docker load --input {/host_path/new_image.tar}`
 
 ## Tạo một image mới từ file .tar
@@ -53,3 +53,13 @@ docker save {image_name} > {/host_path/new_image.tar}
 cat musashi.tar | docker import - {new_image_name}:latest
 ```
 
+## Tạo Image từ container đang chạy `commit`
+ + tạo image từ container đang chạy và lưu tất cả trạng thái container đang chạy
+ `docker commit [OPTIONS] CONTAINER [REPOSITORY[:TAG]]`
+ + ex: `docker commit c3f279d17e0a  svendowideit/testimage:version3`
++ **lưu ý:**  
+ 1. REPOSITORY image commit phải trùng vs REPOSITORY remote 
+ 2. docker commit <id_image> thì tự động override image cũ 
+
+## Login docker hub
+`docker login -u useranme -p password`
