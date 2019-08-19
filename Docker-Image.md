@@ -41,11 +41,15 @@ docker pull {image_name}
 docker rmi {image_id/name}
 ```
 ## Save image thành file .tar
++ khi chúng ta muốn docker image dưới local chúng ta có thể nén nó lại `file .tar` 
 ```
 docker save {image_name} > {/host_path/new_image.tar}
 ```
+## extract image từ file .tar
+`docker load --input {/host_path/new_image.tar}`
 
 ## Tạo một image mới từ file .tar
 ```
 cat musashi.tar | docker import - {new_image_name}:latest
 ```
+
