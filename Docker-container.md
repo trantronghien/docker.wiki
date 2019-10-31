@@ -1,6 +1,6 @@
 ## khởi chạy 1 container
 ```
-docker run -it --name <ten_container> ubuntu <cmd_container>
+docker run -it --name <ten_container> <cmd_container>
 or
 docker run -p 8080:8671 -d ubuntu /bin/bash
 ```
