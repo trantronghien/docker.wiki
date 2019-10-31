@@ -61,3 +61,7 @@ ex 2: docker exec -u root -it jenkins bash  -- truy cập bash vs user root
  +   -t, --tty                  Allocate a pseudo-TTY
  + -u, --user string          Username or UID (format:
                             <name|uid>[:<group|gid>])
+
+## show logs 
++ show logs khi CONTAINER đang chạy với tham số - f show live logs
+`docker logs -f <CONTAINER>`
