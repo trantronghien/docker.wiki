@@ -12,6 +12,9 @@ docker run -p 8080:8671 -d ubuntu /bin/bash
 chạy background:   docker ps 
 tất cả:   docker ps -a
 ```
+## Hiện thị chi tiết về image hoặc container
+`docker inspect <container_id/container>`
+
 ## start/stop container 
 ```
 docker start/stop <container name or id container>
@@ -51,7 +54,7 @@ docker run  -p  <port-local>:<port-container> -d -v <container-path> <image-name
 ex:  docker run  -p  8080:9000 -d -v $(pwd):/var/www/html project/php  php -S 0.0.0.0:9000
 ```
 
-## Truy cập vào container
+## Truy cập vào container và exce lệnh
 ```
 docker exec -it <container-name> <cmd>
 ex: docker exec -it ubuntu-test /bin/bash or docker exec -it ubuntu-test npm start
@@ -61,6 +64,9 @@ ex 2: docker exec -u root -it jenkins bash  -- truy cập bash vs user root
  +   -t, --tty                  Allocate a pseudo-TTY
  + -u, --user string          Username or UID (format:
                             <name|uid>[:<group|gid>])
+
+* Hoặc sử dụng lệnh để truy cập vào container đang chạy
+`docker attach <container-name/id>`
 
 ## show logs 
 + show logs khi CONTAINER đang chạy với tham số - f show live logs
