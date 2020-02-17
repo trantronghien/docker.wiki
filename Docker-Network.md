@@ -14,6 +14,9 @@
 + `docker network inspect <NAME_NETWORK>`
 ### Để join container này vào 1 network cụ thể
 + `docker network connect <NAME_NETWORK> <NAME_CONTAINER>`
++ vd: 
+* trước khi join ![](https://github.com/trantronghien/docker/blob/master/src/docker-network-1.png?raw=true)
+* sau khi join ![](https://github.com/trantronghien/docker/blob/master/src/network-docker-2.png?raw=true)
 ### tạo ra 1 network 
 + `docker network create --driver <DRIVER_TYPE> <NAME_NETWORK>`
 ### xóa 1 network
