@@ -31,6 +31,11 @@ ex: docker run --rm -d -p 3000:3000 docker-express:latest
 ```
 docker images
 ```
+## Hiện thị các thao tác để tạo image hiện tại
+`docker history <image_id/name>`
+
+## Hiện thị chi tiết về image hoặc container
+`docker inspect <image_id/name>`
 
 ## Pull một image từ Docker Hub
 ```
