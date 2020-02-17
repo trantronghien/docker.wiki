@@ -16,6 +16,8 @@
 + `docker network connect <NAME_NETWORK> <NAME_CONTAINER>`
 + vd: 
 * trước khi join ![](https://github.com/trantronghien/docker/blob/master/src/docker-network-1.png?raw=true)
++ chay `docker run -it --name B3 --network myNetwork busybox` va `docker run -it --name B4 --network myNetwork busybox`
++ chạy lệnh `docker network connect birdge B3` để join B3 vào mạng bridge 
 * sau khi join ![](https://github.com/trantronghien/docker/blob/master/src/network-docker-2.png?raw=true)
 ### tạo ra 1 network 
 + `docker network create --driver <DRIVER_TYPE> <NAME_NETWORK>`
