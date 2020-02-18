@@ -6,3 +6,4 @@
 `docker volume inspect <container-name>` 
 ### tạo volume
 `docker volume create <name>`
+### xóa volume
