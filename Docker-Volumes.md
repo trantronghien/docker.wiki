@@ -5,4 +5,4 @@
 ### thông tin volume container
 `docker volume inspect <container-name>` 
 ### tạo volume
-`docker volume create <container-name>`
+`docker volume create <name>`
