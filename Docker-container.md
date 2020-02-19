@@ -41,10 +41,12 @@ docker cp ubuntu-test:/hien.txt C:
 ```
 ## Copy file Từ Local -> docker container
 ```
-docker cp <patch local copy> <container-name>:/<file-name>
+docker cp <patch local copy> <container-name/id>:/<file-name>
 
 ex: docker cp ./anlys.txt ubuntu-test:/
 ```
++ example copy multi file: `docker cp C:/data/. <container-name/id>:/target`
+với lệnh trên ta sẽ copy tất cả file trong `data` folder vào `target` folder trong container và C:/data/. nếu không có dấu `.` phía sau nó copy cả `data` folder => `/target/data`
 
 ## Tự động đồng bộ data giữa host và container
 ```
