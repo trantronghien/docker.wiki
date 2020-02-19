@@ -13,6 +13,7 @@
 ### Kiểm tra danh sách các container đang trong network nào
 + `docker network inspect <NAME_NETWORK>`
 ### Để join container này vào 1 network cụ thể
++ mặc định nếu không chỉ định cụ thể network khi run 1 CONTAINER nào đó thì nó sẽ được join vào mạng bridge mặc định của docker 
 + `docker network connect <NAME_NETWORK> <NAME_CONTAINER>`
 + vd: 
 * trước khi join ![](https://github.com/trantronghien/docker/blob/master/src/docker-network-1.png?raw=true)
