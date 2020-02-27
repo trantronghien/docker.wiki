@@ -3,7 +3,8 @@
 ### xem tất cả 
 `docker volume ps `
 ### thông tin volume container
-`docker volume inspect <container-name>` 
+`docker volume inspect <vol_name>` 
 ### tạo volume
-`docker volume create <name>`
+`docker volume create <vol_name>`
 ### xóa volume
+`docker volume rm <option> <vol_name>`
