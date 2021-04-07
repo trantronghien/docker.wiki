@@ -1,4 +1,5 @@
 ## khởi chạy 1 container
++ khi khởi chạy 1 images thì sẽ tạo ra một container của image đó.
 ```
 docker run -it --name <ten_container> <cmd_container>
 or
