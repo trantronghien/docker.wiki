@@ -8,7 +8,7 @@ docker run -p 8080:8671 -d ubuntu /bin/bash
 + với ```-d``` container run background 
 + với `-it`  là viết tắt của `--interactive` và `--tty` nó sẽ đưa bạn vào thẳng bên trong vùng chứa
 + với `-p <port_host_machine>:<port_run_in_conntainer>` chỉ định port khi run container
-+ lệnh `-it` và -d này rất hữu ích để duy trì trang thái run của một số container không có tiến trình nào cả. Dẫn đến khi start container nó sẽ end và chuyển về trạng thái `Exited (0)`. vd: ubuntu hay centos ....
++ lệnh **-it** và **-d** này rất hữu ích để duy trì trang thái run của một số container không có tiến trình nào cả. Dẫn đến khi start container nó sẽ end và chuyển về trạng thái `Exited (0)`. Vd: ubuntu hay centos...
 ## xem list container 
 ```
 chạy background:   docker ps 
