@@ -71,7 +71,8 @@ ex 2: docker exec -u root -it jenkins bash  -- truy cập bash vs user root
 
 * Hoặc sử dụng lệnh để truy cập vào container đang chạy
 `docker attach <container-name/id>`
-
+## Thoát khỏi container đang truy cập
++ nhấn ctrl+c then ctrl+d 
 ## show logs 
 + show logs khi CONTAINER đang chạy với tham số - f show live logs
 `docker logs -f <CONTAINER>`
