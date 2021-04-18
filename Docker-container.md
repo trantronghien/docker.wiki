@@ -76,3 +76,5 @@ ex 2: docker exec -u root -it jenkins bash  -- truy cập bash vs user root
 ## show logs 
 + show logs khi CONTAINER đang chạy với tham số - f show live logs
 `docker logs -f <CONTAINER>`
+## Xem tất cả các tiến trình đang chạy của các container
++ `docker top <CONTAINER>`
