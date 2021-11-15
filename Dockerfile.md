@@ -37,8 +37,13 @@ RUN apt-get update && apt-get install -y \
 ```
 
 ### CMD: 
-+ Sử dụng khi muốn thực thi (execute) một command trong quá trình build một container mới từ docker image
-+ ex: `CMD ["curl", "ipinfo.io"]`
++ Sử dụng khi muốn thực thi (execute) một command trong quá trình start một container
++ ex: `CMD ["curl", "ipinfo.io"]` or `CMD echo "Xin chào các bạn"`
+
+### ENTRYPOINT: 
++ Định nghĩa những command mặc định, cái mà sẽ được chạy khi container running.
+
+==> khác nhau giữa CMD và ENTRYPOINT: 
 
 ### COPY:
 + Copy một file từ host machine tới docker image. Có thể sử dụng URL cho tệp tin cần copy, khi đó docker sẽ tiến hành tải tệp tin đó đến thư mục đích.
@@ -59,8 +64,6 @@ RUN make -C /usr/src/things all
 + Định nghĩa các biến môi trường
 + cu pháp: `ENV <key> <value>`
 
-### ENTRYPOINT: 
-+ Định nghĩa những command mặc định, cái mà sẽ được chạy khi container running.
 ### WORKDIR:
 + Định nghĩa directory cho CMD
 + ex: `WORKDIR /path/to/workdir`
