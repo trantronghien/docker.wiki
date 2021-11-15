@@ -11,8 +11,24 @@
 + ex: `MAINTAINER trantronghien@gmail.com`
 ### RUN:
 + Sử dụng khi muốn thực thi một command trong quá trình build image
-+ ex: `RUN apt-get update
-RUN apt-get install curl -y`
++ ex: 
+```
+RUN apt-get update
+RUN apt-get install curl -y
+```
++ Gộp các chỉ dẫn lệnh RUN để có thể giảm kích thước của Docker Image:
+```
+# cách kém hiệu quả vì vì khi build sẽ sinh ra 3 layer riêng biệt được tạo do có 3 chỉ dẫn lệnh RUN được chạy 
+  RUN wget -O myfile.tar.gz http://example.com/myfile.tar.gz
+  RUN tar -xvf myfile.tar.gz -C /usr/src/myapp
+  RUN rm myfile.tar.gz
+
+# khắc phục bằng cách gộp thành 1 lênh RUN duy nhất
+ RUN wget -O myfile.tar.gz http://example.com/myfile.tar.gz \
+  && tar -xvf myfile.tar.gz -C /usr/src/myapp \
+  && rm myfile.tar.gz
+
+```
 
 ### CMD: 
 + Sử dụng khi muốn thực thi (execute) một command trong quá trình build một container mới từ docker image
