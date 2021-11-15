@@ -41,9 +41,10 @@ RUN apt-get update && apt-get install -y \
 + ex: `CMD ["curl", "ipinfo.io"]` or `CMD echo "Xin chào các bạn"`
 
 ### ENTRYPOINT: 
-+ Định nghĩa những command mặc định, cái mà sẽ được chạy khi container running.
++ Định nghĩa những command mặc định, giống như CMD lệnh sẽ được thực thi khi container running. Thường dùng để start các process hoặc service cần thiết khi run container. 
 
-==> khác nhau giữa CMD và ENTRYPOINT: 
+==> khác nhau giữa CMD và ENTRYPOINT: Sự khác biệt của ENTRYPOINT và CMD là lệnh ENTRYPOINT và các tham số không bị ignore khi Docker container chạy. Còn CMD thì ngược lại
+
 
 ### COPY:
 + Copy một file từ host machine tới docker image. Có thể sử dụng URL cho tệp tin cần copy, khi đó docker sẽ tiến hành tải tệp tin đó đến thư mục đích.
