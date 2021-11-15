@@ -28,6 +28,12 @@ RUN apt-get install curl -y
   && tar -xvf myfile.tar.gz -C /usr/src/myapp \
   && rm myfile.tar.gz
 
+# Ví dụ install nhiều package
+RUN apt-get update && apt-get install -y \
+  ping \
+  nano \
+  git \
+
 ```
 
 ### CMD: 
