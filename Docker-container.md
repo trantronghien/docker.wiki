@@ -57,6 +57,10 @@ docker run  -p  <port-local>:<port-container> -d -v <host-path>:<container-path>
 -d: background
 ex:  docker run  -p  8080:9000 -d -v $(pwd):/var/www/html project/php  php -S 0.0.0.0:9000
 ```
+**==> Lưu ý với đường dẫn hiện tại ở các môi trường:**
++ Windows Command Line (cmd) đường đẫn hiện tại `%cd%`. vd: `docker run --rm -it -v %cd%:/usr/src/project gcc:4.9`
++ PowerShell đường đẫn hiện tại `${PWD}`. vd: `docker run --rm -it -v ${PWD}:/usr/src/project gcc:4.9`
++ Linux đường đẫn hiện tại `$(pwd)`. vd: `docker run --rm -it -v $(pwd):/usr/src/project gcc:4.9`
 
 ## Truy cập vào container và exce lệnh
 ```
