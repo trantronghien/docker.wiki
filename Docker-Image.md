@@ -17,6 +17,10 @@ ex: RUN apt-get update
 docker build -f <file-name docker file> -t <image--name> .
 ex: docker build -f dockerfiles/Dockerfile.debug -t myapp_debug .
 ```
+## clear file tạm khi build docker image
++ trong quá trình Docker build image mới từ Dockerfile, nó có thể tạo ra các image tạm thời gây rác hệ thống. Để xóa các image tạm này hãy dùng lệnh:
++ `docker image prune`
+
 ## Run Image 
 ```
 docker run --name <name container> <image name>
