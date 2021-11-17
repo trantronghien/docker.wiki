@@ -1,12 +1,21 @@
-## Network Driver
+# Network Driver
 +  Docker Network Drivers cung cấp implement giúp cho network hoạt động, nó đc chia thành 2 loại 
-###  Native Drivers: 
+##  Native Drivers: 
 + là phần native của Docker Engine và được cung cấp bởi Docker.
 ![](https://github.com/trantronghien/docker/blob/master/src/1_FfJVcH3h1h9vyh0dzUxHWQ.png?raw=true)
-+ `bridge, host , none, overlay`
-### Remote Drivers:
++ có 4 loại network:
+### loại network bridge
+
+### loại network host
+ 
+### loại network none
+
+### loại network overlay
+
+## Remote Drivers:
 + được tạo bởi cộng đồng và các nhà cung cấp khác. Drivers này có thể được sử dụng để cung cấp tích hợp với phần mềm và phần cứng đương nhiệm. Người dùng cũng có thể tạo drivers riêng trong trường hợp họ muốn chức năng cụ thể mà drivers hiện tại không hỗ trợ.
 
+## Một số cmd với network
 ### Kiểm tra show tất cả danh sách network 
 + `docker network ls`
 + kết quả: NETWORK ID     |     NAME         |       DRIVER       |       SCOPE
