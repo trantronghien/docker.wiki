@@ -1,6 +1,11 @@
 ## Để Build một image từ Dockerfile:
 + sử dụng lệnh ```docker build -t <ten_image> .``` với -t là `tag` tên image
 
+## Một số tricks giúp keep Running khi run 1 Container
++ khi image chúng ta build đã start 1 service mặc định nào đó giúp container luôn running ví dụ như `ENTRYPOINT [ "httpd" ]` thì không cần những tricks dưới
++ cách 1: sử dụng lệnh tail: `ENTRYPOINT ["tail", "-f", "/dev/null"]`
++ cách 2; hoặc dùng lệnh ping: `CMD ping localhost` ...
+
 ## Một số command của Dockerfile:
 ### FROM: 
 + Là base image để chúng ta tiến hành build một image mới. Command này phải được đặt trên cùng của Dockerfile
@@ -66,8 +71,9 @@ RUN make -C /usr/src/things all
 + cu pháp: `ENV <key> <value>`
 
 ### WORKDIR:
-+ Định nghĩa directory cho CMD
-+ ex: `WORKDIR /path/to/workdir`
++ Định nghĩa directory cho CMD, tức là khi truy cập vào container thì thư mục hiện hành chính là thư mục trong đường dẫn ta đã định nghĩa ở WORKDIR
++ ex: `WORKDIR /path/to/workdir` 
+
 ### USER:
 + Đặt user hoặc UID cho container được tạo bởi image
 + ex: `USER daemon`
