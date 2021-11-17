@@ -12,6 +12,7 @@ docker run -p 8080:8671 -d ubuntu /bin/bash
 
 ### Một số proplem khi run 1 container
 + lệnh **-it** và **-d** này rất hữu ích để duy trì trang thái run của một số container không có tiến trình nào cả. Dẫn đến khi start container nó sẽ end và chuyển về trạng thái `Exited (0)`. Vd: ubuntu hay centos...
++ hoặc là chạy với những bash giúp keep runing container như lệnh `tail` vd: `docker run -d  -p 3000:3000 -v %cd%/:/src nodejs  tail -f /dev/null`
 
 ## xem list container 
 ```
