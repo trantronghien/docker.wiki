@@ -3,14 +3,12 @@
 ##  Native Drivers: 
 + là phần native của Docker Engine và được cung cấp bởi Docker.
 ![](https://github.com/trantronghien/docker/blob/master/src/1_FfJVcH3h1h9vyh0dzUxHWQ.png?raw=true)
-+ có 4 loại network:
-### loại network bridge
 
-### loại network host
- 
-### loại network none
+### Default network (bridge, host, none)
 
-### loại network overlay
+### Overlay network có 2 dạng (sử dụng docker swarm)
++ Custom Overlay network: tạo và tùy chỉnh theo yêu cầu mong muốn
++ Ingress Network: được tạo theo mặc định khi khởi tạo 1 dockerm swarm
 
 ## Remote Drivers:
 + được tạo bởi cộng đồng và các nhà cung cấp khác. Drivers này có thể được sử dụng để cung cấp tích hợp với phần mềm và phần cứng đương nhiệm. Người dùng cũng có thể tạo drivers riêng trong trường hợp họ muốn chức năng cụ thể mà drivers hiện tại không hỗ trợ.
