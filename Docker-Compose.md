@@ -43,6 +43,7 @@ env_file:
 
 + command: Giống như Dockerfile, khai báo command nào sẽ chạy khi container được chạy
 
++ example: [link](https://github.com/trantronghien/docker/tree/master/compose)
 ## build docker compose
 `docker-compose build`
 ## Tạo và chạy các thành phần định nghĩa trong docker-compose.yml
