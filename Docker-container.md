@@ -14,6 +14,12 @@ docker run -p 8080:8671 -d ubuntu /bin/bash
 + lệnh **-it** và **-d** này rất hữu ích để duy trì trang thái run của một số container không có tiến trình nào cả. Dẫn đến khi start container nó sẽ end và chuyển về trạng thái `Exited (0)`. Vd: ubuntu hay centos...
 + hoặc là chạy với những bash giúp keep runing container như lệnh `tail` vd: `docker run -d  -p 3000:3000 -v %cd%/:/src nodejs  tail -f /dev/null`
 
+### Dettach và Attach mode container
++ Dettach: có thể hiểu thoát khỏi mode dòng lệnh của container
++ Attach: attach vào container, có thể hiểu vào chế độ dòng lên bên trong container. dùng `docker attach <container_id>`
++ Một số phím tắt qua trọng:
+ + Ctrl + D: thoát khỏi dòng lệnh docker container (Dettach), container **sẽ dừng**
+ + Ctrl + P + Q: Thoát khỏi dòng lệnh docker container (Dettach), những container **không sẽ dừng**
 ## xem list container 
 ```
 chạy background:   docker ps 
