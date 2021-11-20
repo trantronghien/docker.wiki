@@ -2,6 +2,16 @@
 + Khi 1 docker container runing thì **PID=1** là process chính, nó gắn liền với vòng đời của container
 vd: 
 ```
+cmd: 
+docker run busybox
+# kết quả   STATUS = Exited (0)
+CONTAINER ID   IMAGE     COMMAND   CREATED         STATUS                     PORTS     NAMES
+974500b6da8e   busybox   "sh"      8 minutes ago   Exited (0) 8 minutes ago             compassionate_galileo
+# tại sao mới chạy container thì nó lại kết thúc? vì process chính của container khi run container của busybox thì chỉ chay lệnh shell không có tương tác bởi user nên nó sẽ đóng lại ngay sau đó dẫn đến process chính của container cũng kết thúc process chính kết thúc thì vòng đời của container cũng nó cũng kết thúc
+# Khắc phục bằng cách attach vào dòng lệnh shell chính để keep container runing
+docker run -it busybox
+# thêm tham số -d để ko cần vào dòng lệnh container
+docker run -d-it busybox
 ```
 ## khởi chạy 1 container
 + khi khởi chạy 1 images thì sẽ tạo ra một container của image đó.
