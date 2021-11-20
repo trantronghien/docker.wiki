@@ -1,5 +1,8 @@
 ## Vòng đời của 1 container
-+ 
++ Khi 1 docker container runing thì **PID=1** là process chủ đạo, nó gắn liền với vòng đời của container
+vd: 
+```
+```
 ## khởi chạy 1 container
 + khi khởi chạy 1 images thì sẽ tạo ra một container của image đó.
 ```
