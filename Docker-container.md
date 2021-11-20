@@ -1,3 +1,5 @@
+## Vòng đời của 1 container
++ 
 ## khởi chạy 1 container
 + khi khởi chạy 1 images thì sẽ tạo ra một container của image đó.
 ```
