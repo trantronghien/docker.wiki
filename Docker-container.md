@@ -1,5 +1,5 @@
 ## Vòng đời của 1 container
-+ Khi 1 docker container runing thì **PID=1** là process chủ đạo, nó gắn liền với vòng đời của container
++ Khi 1 docker container runing thì **PID=1** là process chính, nó gắn liền với vòng đời của container
 vd: 
 ```
 ```
