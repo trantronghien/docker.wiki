@@ -66,6 +66,8 @@ RUN tar -xJf /usr/src/things/big.tar.xz -C /usr/src/things
 RUN make -C /usr/src/things all
 ```
 
++ **Một lưu ý quan trọng** với ADD và COPY là `COPY/ADD <src>:<dest>` với path của <src> phải là nằm trong Dockerfile trở đi không được sử dụng như `../../something/ /something` src không hợp lệ mặc định docker sẽ lấy coi <src> đường dẫn hiện hành của Dockerfile
+
 ### ENV:
 + Định nghĩa các biến môi trường
 + cu pháp: `ENV <key> <value>`
