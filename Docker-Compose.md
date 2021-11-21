@@ -61,3 +61,6 @@ env_file:
 
 ## docker compose start các container
 `docker-compose start`
+
+## Xem tất cả các tiến trình đang chạy của các container runing 
++ `docker-compose top` hoặc xem của 1 container cụ thể `docker-compose top <service_name>`
