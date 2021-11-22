@@ -47,7 +47,12 @@ env_file:
 ## build docker compose
 `docker-compose build`
 ## Tạo và chạy các thành phần định nghĩa trong docker-compose.yml
-`docker-compose up`
++ run docker-compose mặc định `docker-compose up`
+#### example: `docker-compose -f docker-compose.dev.yaml  --env-file ./discover/.env.dev -p discover_system up -d`
++ -f: đường dẫn đến file docker compose
++ --env-file: đường dẫn chỉ định đến file `.env`
++ -p: định nghĩa tên project khi run của docker-compose, nếu không có tham số này docker sẽ lấy tên của folder chứa docker-compose yaml
++ -d: để run background
 
 ## Dừng và xóa: image, container, mạng, đĩa tạo ra bởi docker-compose up
 `docker-compose down`
