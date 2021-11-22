@@ -1,5 +1,6 @@
 ### remove all volume  
-`docker volume prune`
+`docker volume prune` or `docker volume rm $(docker volume ls -q)`
+
 ### xem tất cả 
 `docker volume ps `
 ### thông tin volume container
