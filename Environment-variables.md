@@ -1,4 +1,42 @@
 # EVN
++ Là biến môi trường có sẵn trong container và được lấy và sử dụng trong khi container runing
++ Trick để kiểm tra giá trị của EVN trong container bằng lệnh `echo $TEN_BIEN`.
+
+# Sử dụng trong docker-compose
++ có thể set các biến môi trường ở với từ khóa `environment`
+```
+ environment:
+      PMA_HOST: database
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      PMA_PORT: ${DB_PORT}
+      UPLOAD_LIMIT: 2048M
+      MEMORY_LIMIT: 2048M
+      MAX_EXECUTION_TIME: 300
+```
++ Lấy giá trị config trong file docker-compose bằng cách tạo ra file .env **cùng thư mục với docker-compose** mặc định docker sẽ lấy những giá trị trong file .env
++ hoặc dùng env_file: để chỉ định một hoặc nhiều file  _.env cho docker-compose.
+```
+env_file:
+    - a.env
+    - b.env
+```
+
++ cách lấy giá trị từ file .env với cú pháp `${TEN_BIEN}` hoặc `$TEN_BIEN`
+
+### Lưu ý: 
+
+
+# Sử dụng trong dockerfile
++ Lệnh `ENV <key_name_env>=<value>` vd: `ENV VARIABLE_NAME="some value"`
+
+# Sử dụng trong lệnh run container
+```
+ docker run -d -t -i 
+-e DB_NAME='foo' \
+-e DB_USER_NAME='bar' \
+-e DB_PASSWORD='hidden' \
+...
+```
 
 ***
 
