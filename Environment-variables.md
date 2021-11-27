@@ -20,11 +20,12 @@ env_file:
     - a.env
     - b.env
 ```
-
++ hoặc chỉ định file env khi chạy docker-compose. vd: `docker-compose --env-file ./docker/env.prod up`.
 + cách lấy giá trị từ file .env với cú pháp `${TEN_BIEN}` hoặc `$TEN_BIEN`
 
 ### Lưu ý: 
-
++ Khác nhau giữa environment và env_file ? 
++ Không nên nhầm lẫn giữa environment và env_file
 
 # Sử dụng trong dockerfile
 + Lệnh `ENV <key_name_env>=<value>` vd: `ENV VARIABLE_NAME="some value"`
