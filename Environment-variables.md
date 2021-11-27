@@ -24,8 +24,17 @@ env_file:
 + cách lấy giá trị từ file .env với cú pháp `${TEN_BIEN}` hoặc `$TEN_BIEN`
 
 ### Lưu ý: 
-+ Khác nhau giữa environment và env_file ? 
-+ Không nên nhầm lẫn giữa environment và env_file
++ Lỗi không nhận đc các biến ENV khi chỉ định env_file với đường dẫn ko cùng thư mục với với file docker-compose. Dùng dòng lệnh để chỉ định đường dẫn khi chạy sẽ khắc phục đc.
++ Khác nhau giữa environment và env_file? 
++ Không nên nhầm lẫn giữa environment và env_file: env_file chỉ lấy được trong phạm vi docker-compose trong khi đó environment thì set biến cho container
++ Nhưng theo thử nghiệm: thì khi tôi set đường dẫn file .env với env_file trong file docker-compose và cùng lúc chỉ định bằng dòng lệnh khi chạy thì trong container vẫn lấy được tất cả các biến định nghĩa trong .env mặc dù những biến đó không hề đc set trong environment 
+```
+# chỉ định trong file docker-compose
+env_file:
+  - ./.env.prod
+# run 
+docker-compose --env-file ./.env.prod up -d
+```
 
 # Sử dụng trong dockerfile
 + Lệnh `ENV <key_name_env>=<value>` vd: `ENV VARIABLE_NAME="some value"`
