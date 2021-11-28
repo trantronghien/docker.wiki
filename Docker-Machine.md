@@ -14,6 +14,9 @@ docker-machine create --driver virtualbox <name-machine>
 
 # Nếu máy Windows chạy Hyper V
 docker-machine create --driver hyperv <name-machine>
+# chỉ định switch network có thể vào hyper manager để tạo và kiểm tra
+docker-machine create --driver hyperv --hyperv-virtual-switch <name_switch> [Machine Name]
+
 ```
 
 ## Một số dòng lệnh cơ bản
