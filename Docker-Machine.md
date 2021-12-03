@@ -18,6 +18,7 @@ docker-machine create --driver hyperv <name-machine>
 docker-machine create --driver hyperv --hyperv-virtual-switch <name_switch> [Machine Name]
 vd: docker-machine create --driver hyperv --hyperv-virtual-switch "Default Switch" V1
 ```
++ Tạo cluster swarm với docker-machine script powershell:  [link](https://github.com/ericcollazo/hyperv-cluster)
 
 ## Một số dòng lệnh cơ bản
 ```
