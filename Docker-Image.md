@@ -50,7 +50,8 @@ docker pull {image_name}
 docker rmi {image_id/name}
 ```
 ## Xóa tất cả 
-`docker system prune -a`
+`docker rmi $(docker images -a -q)`
+
 ## Save image thành file .tar
 + khi chúng ta muốn docker image dưới local chúng ta có thể nén nó lại `file .tar` 
 ```
