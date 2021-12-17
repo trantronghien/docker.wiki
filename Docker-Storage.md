@@ -13,7 +13,7 @@
 + Khi cần backup, restore hoặc migrate dữ liệu từ Docker Host này sang Docker Host khác.
 + Cần quản lý dễ dàng và thuận tiện hơn so với bind mounts.
 
-### Sử dụng lệnh
+### Sử dụng lệnh (Thêm, xóa, hiện thị...)
 
 ```
 # tạo volume
