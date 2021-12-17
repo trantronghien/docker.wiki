@@ -53,6 +53,7 @@ docker rm <container name or id container>
 or
 docker rm -f <container name or id container>
 ```
++ Xóa tất cả: `docker rm -f $(docker ps -a -q)`
 + với `-f` để xóa container đang chạy
 
 ## Xem các thay đổi trên container
