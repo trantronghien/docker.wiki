@@ -37,6 +37,8 @@ docker volume inspect <vol_name>
 
 # xóa volume
 docker volume rm <option> <vol_name>
+
+# Xóa tất cả: docker volume rm $(docker volume ls -q)
 ```
 
 ### Bind mounts
