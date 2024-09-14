@@ -6,7 +6,8 @@
   + Node: một máy chủ hoặc máy ảo tham gia vào cluster
   + Service: một dịch vụ được triển khai trên cluster, có thể có nhiều task (container)
   + Task: một instance của service được chạy trên một node
-  + docker stack là một command giúp quản lý cluster của containter thông qua docker swarm. thường được mô tả trong `docker-compose.yml`. lệnh deploy `docker stack deploy docker-compose.yml`
+  + docker stack là một command giúp quản lý cluster của containter thông qua docker swarm. thường được mô tả trong `docker-compose.yml`.
+lệnh deploy `docker stack deploy docker-compose.yml`
 
 ## Thực hành docker swarm
 ```
@@ -33,4 +34,58 @@ docker swarm join <token>
 docker service create --name my_service --replicas 3 nginx
 docker service update  --replicas 5  my_service   --- update thông số cho cluster
 docker service ps <service_name>
+```
+
+# Thực hành docker stack
+- docker stack sẽ thay thế những lệnh trên để tạo từng service thì bây giờ đc mô tả vào 1 file và deploy trên mô trường production
+- giải thích file docker stack: ![swarm-stack.yml](https://github.com/trantronghien/docker/raw/master/docker%20stack/swarm-stack.yml)
+
+```
+# giống docker compose nhưng bổ sung một số tag sau:
+...
+    deploy:  # cấu hình deploy service trên swarm, không hoạt động khi sử dụng docker-compose
+      replicas: 1  # số lượng container sẽ chạy trên các node worker
+      update_config: # cấu hình update được áp dụng khi cập nhật service
+        parallelism: 2 # số lượng container cập nhật cùng lúc
+        delay: 10s # thời gian delay giữa các lần cập nhật
+      restart_policy: # cấu hình restart khi container theo điều kiện nào
+        condition: on-failure # điều kiện restart khi container bị lỗi
+...
+    deploy:
+      placement: # service này sẽ được chạy trên node nào manager
+        constraints: [node.role == manager]
+    ...
+    deploy:
+      mode: replicated # chế độ chạy container theo số lượng
+      replicas: 1
+      labels: [APP=VOTING] # label của service
+      restart_policy:
+        condition: on-failure
+        delay: 10s
+        max_attempts: 3
+        window: 120s # thời gian cửa sổ để xác định số lần thử lại
+      placement:
+        constraints: [node.role == manager]
+.....
+
+
+
+```
+
+```
+# docker stack deploy -c <file_name.yml> <ten_service>, tạo cũng như update servise bằng stack 
+docker stack deploy -c swarm-stack.yml voteapp
+
+# xem tất cả các stack đang chạy
+docker stack ls
+# xem thông tin các container trong stack
+docker stack ps voteapp
+# xem thông tin service của stack
+docker stack services voteapp
+# kiểm tra network 
+docker network ls
+# edit file và update bằng lệnh
+docker stack deploy -c swarm-stack.yml voteapp
+# xóa tất cả các service bằng stack
+docker stack rm voteapp
 ```
