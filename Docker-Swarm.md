@@ -68,10 +68,9 @@ docker service ps <service_name>
         constraints: [node.role == manager]
 .....
 
-
-
 ```
 
+### Thực hành lệnh
 ```
 # docker stack deploy -c <file_name.yml> <ten_service>, tạo cũng như update servise bằng stack 
 docker stack deploy -c swarm-stack.yml voteapp
