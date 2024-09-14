@@ -38,7 +38,7 @@ docker service ps <service_name>
 
 # Thực hành docker stack
 - docker stack sẽ thay thế những lệnh trên để tạo từng service thì bây giờ đc mô tả vào 1 file và deploy trên mô trường production
-- giải thích file docker stack: ![swarm-stack.yml](https://github.com/trantronghien/docker/raw/master/docker%20stack/swarm-stack.yml)
+- giải thích file docker stack: [swarm-stack.yml](https://github.com/trantronghien/docker/raw/master/docker%20stack/swarm-stack.yml)
 
 ```
 # giống docker compose nhưng bổ sung một số tag sau:
