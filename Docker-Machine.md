@@ -45,4 +45,7 @@ docker-machine scp -r directory name-machine:/path-docke-machine/
 docker-machine ssh name-machine
     
 ```
+
+# Vagrant
++ giải pháp thay thế cho docker machine. vì Vagrant tạo ra các máy ảo dễ dàng thông qua một tập tin cấu hình đơn giản gọi là `Vagrantfile`.
  
