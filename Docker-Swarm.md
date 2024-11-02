@@ -34,7 +34,9 @@ docker node ls  --> kiểm tra cluster
 # tạo service với 3 task(container)
 docker service create --name my_service --replicas 3 nginx
 docker service update  --replicas 5  my_service   --- update thông số cho cluster
-docker service ps <service_name>
+docker service ps <service_name> -- kiểm tra thông tin container trong services
+docker service logs <service-id>  -- kiểm tra logs của các container chạy trong service
+docker info  -- lệnh này khả dụng node manager ở xem được địa chỉ ip các node manager ...
 ```
 
 # Thực hành docker stack
