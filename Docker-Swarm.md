@@ -25,10 +25,11 @@ khởi tạo docker swarm cho node manager:
 docker swarm init
 docker swarm init --advertise-addr <MANAGER-IP> --> nếu gặp lỗi vì có 2 interface mạng thì phải khai báo ip của interface mạng muốn dùng
 
-# join vào swarm cluster: 
-docker swarm join-token manager -> để hiện thị token join vào swarm cluter vs vai trò là manager
-docker swarm join-token worker -> lấy token join vs vai trò worker
-docker swarm join <token>
+# join vào swarm cluster: (thực hiện việc lấy token trên một máy host)
+docker swarm join-token manager -> lấy token join vào swarm cluter vs vai trò là manager
+docker swarm join-token worker -> lấy token để các máy khác join với vai trò worker
+docker swarm join <token>  --> qua máy khác để chạy join tương ứng với token role cần join vào cluster
+docker node ls  --> kiểm tra cluster
 
 # tạo service với 3 task(container)
 docker service create --name my_service --replicas 3 nginx
