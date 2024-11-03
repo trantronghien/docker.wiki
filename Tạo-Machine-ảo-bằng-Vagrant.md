@@ -78,6 +78,7 @@ vagrant destroy -f [machine_name] -- Xóa hoàn toàn máy ảo và các tài ng
 # lệnh export 1 máy ảo ra 1 vagrant box để chạy các máy ảo trên box này không cần phải cài lại các phần mềm từ đâu khi máy ảo mới được tạo
 vagrant package --base [machine_name] --output my-docker-box.box
 vagrant box list -- Liệt kê các box đang được cài đặt
+vagrant ssh-config  -- Liệt kê cấu hình ssh của tất cả máy ảo 
 ```
 ### Kết nối ssh
 + khi tạo máy ảo vagrant sẽ tạo ra public_key dựa theo private_key mặc định để kết nối ssh. các đường dẫn sau:
