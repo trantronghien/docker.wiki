@@ -47,5 +47,5 @@ docker-machine ssh name-machine
 ```
 
 # Vagrant
-+ giải pháp thay thế cho docker machine. vì Vagrant tạo ra các máy ảo dễ dàng thông qua một tập tin cấu hình đơn giản gọi là `Vagrantfile`.
++ giải pháp thay thế cho docker machine. vì Vagrant tạo ra các máy ảo dễ dàng thông qua một tập tin cấu hình đơn giản gọi là `Vagrantfile`. [link](https://github.com/trantronghien/docker/wiki/T%E1%BA%A1o-Machine-%E1%BA%A3o-b%E1%BA%B1ng-Vagrant)
  
