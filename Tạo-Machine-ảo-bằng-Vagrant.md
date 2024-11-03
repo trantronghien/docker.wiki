@@ -79,4 +79,7 @@ vagrant destroy -f [machine_name] -- Xóa hoàn toàn máy ảo và các tài ng
 vagrant package --base [machine_name] --output my-docker-box.box
 vagrant box list -- Liệt kê các box đang được cài đặt
 ```
-
+### Kết nối ssh
++ khi tạo máy ảo vagrant sẽ tạo ra public_key dựa theo private_key mặc định để kết nối ssh. các đường dẫn sau:
+  * máy host linux: `~/vagrant/insecure_private_key`
+  * máy host windows: `C:/Users/<YourUsername>/.vagrant.d/insecure_private_key`
