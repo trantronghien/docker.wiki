@@ -91,4 +91,5 @@ docker stack deploy -c swarm-stack.yml voteapp
 # xóa tất cả các service bằng stack
 docker stack rm voteapp
 ```
-# Sử dụng Portainer để quản lý bằng giao diện
+## Thực hành với Portainer để quản lý với vagrant
+[link](https://github.com/trantronghien/docker/tree/master/vagrant)
