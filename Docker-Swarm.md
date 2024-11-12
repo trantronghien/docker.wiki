@@ -30,6 +30,9 @@ docker swarm join-token manager -> lấy token join vào swarm cluter vs vai tr�
 docker swarm join-token worker -> lấy token để các máy khác join với vai trò worker
 docker swarm join <token>  --> qua máy khác để chạy join tương ứng với token role cần join vào cluster
 docker node ls  --> kiểm tra cluster
+# Một số lệnh docker node:
+docker node demote <current-manager-node-name>   -- từ bỏ quyền làm node leader trong swarm 
+docker node promote <node-name>             -- Nhận quyền làm node leader trong swarm 
 
 # tạo service với 3 task(container)
 docker service create --name my_service --replicas 3 nginx
