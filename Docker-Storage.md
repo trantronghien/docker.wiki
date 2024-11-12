@@ -6,12 +6,9 @@
 + Bind mounts: Mount-point có thể nằm **ở bất kỳ đâu Docker Host** không được quản lý bởi Docker.
 + Tmpfs mounts: Data sẽ được **lưu vào memory của Docker Host** và sẽ mất đi khi khởi động lại hoặc stop container.
 
-### Volumes
-#### Sử dụng Volume khi nào ?
-+ Khi chia sẻ dữ liệu giữa nhiều container đang chạy.
-+ Lưu dữ liệu tới một server remote hoặc cloud.
-+ Khi cần backup, restore hoặc migrate dữ liệu từ Docker Host này sang Docker Host khác.
-+ Cần quản lý dễ dàng và thuận tiện hơn so với bind mounts.
+## Volumes
++ Được Docker quản lý, lưu trữ lâu dài
++ Chia sẻ dữ liệu lâu dài giữa container
 
 ### Sử dụng lệnh (Thêm, xóa, hiện thị...)
 
@@ -39,13 +36,33 @@ docker volume inspect <vol_name>
 docker volume rm <option> <vol_name>
 
 # Xóa tất cả: docker volume rm $(docker volume ls -q)
+
+# docker composer
+volumes:
+ app_data:
+    driver: local
+    driver_opts: 
+      type: none #  Chỉ định kiểu mount
+      device: /home/user/app_data  # Đường dẫn trên máy host, dữ liệu volume app_data sẽ được lưu ở đg dẫn này
+      o: bind # loại mount được áp dụng như bind, nfs, cifs
 ```
 
-### Bind mounts
-#### Sử dụng tmpfs mounts khi nào ?
-+ Khi chia sẻ file cấu hình từ docker host với container.
-+ Chia sẻ thư mục source code hoặc môt trường từ docker host với container
-+ Khi cấu trúc filesystem của docker host là rõ ràng và phù hợp với các yêu cầu của bind mount
+## Volume trong Docker swarm
++ trong docker swarm các task(container) trong các node(machine) khác nhau **không thể truy cập cùng một volume**. Giải pháp sử dụng volume loại **networked storage** hoặc **volume driver** hỗ trợ chia sẻ dữ liệu trên các node khác nhau.
+
+### Một số loại networked storage
++ NFS (Network File System)
++ SMB (Server Message Block)
++ GlusterFS
++ Portworx
++ Rex-Ray
+
+
+***
+
+## Bind mounts
++ Gắn kết thư mục cụ thể từ máy host, do OS quản lý
++ Chia sẻ dữ liệu phát triển với host
 
 ### Sử dụng lệnh
 ```
@@ -58,11 +75,12 @@ docker run -itd --name my_contanier --mount type=bind,src=/opt/docker_host_folde
 
 ```
 
-### Tmpfs mounts
-#### Sử dụng tmpfs mounts khi nào ?
+***
+
+## Tmpfs mounts
++ Lưu trữ trong RAM, dữ liệu mất khi container dừng
 + Khi bạn không muốn giữ data trên docker host hoặc trong container.
 + Khi muốn bảo mật, hoặc muốn đảm bảo hiệu suất container khi ứng dụng cần ghi một số lượng lớn dữ liệu không liên tục.
-+ tmpfs mount sẽ lưu dữ liệu tạm thời trên memory. Khi container stop, tmpfs mount sẽ bị xóa bỏ.
 
 ### Sử dụng lệnh
 + Tạo: `docker run -itd --name tmp_mount --mount type=tmpfs,dst=/opt/ centos`
