@@ -83,10 +83,12 @@ docker stack deploy -c swarm-stack.yml voteapp
 
 # xem tất cả các stack đang chạy
 docker stack ls
-# xem thông tin các container trong stack
+# xem thông tin các container, node, status.. trong stack
 docker stack ps voteapp
 # xem thông tin service của stack
 docker stack services voteapp
+# xem DS service đang được chạy
+docker service ls
 # kiểm tra network 
 docker network ls
 # edit file và update bằng lệnh
