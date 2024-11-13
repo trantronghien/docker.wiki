@@ -1,4 +1,4 @@
-# Docker Swarm
+# Khái niệm
 + Docker Swarm orchestrator   
 + là một công cụ quản lý cluster container(orchestrator) của docker
 + các khái niệm:
@@ -9,7 +9,7 @@
   + docker stack là một command giúp quản lý cluster của containter thông qua docker swarm. thường được mô tả trong `docker-compose.yml`.
 lệnh deploy `docker stack deploy docker-compose.yml`
 
-## Thực hành docker swarm
+# Thực hành docker swarm
 ```
 # sử dụng docker machine tạo ra 3 máy host
 docker-machine create --driver virtualbox  --virtualbox-no-vtx-check manager
@@ -42,7 +42,7 @@ docker service logs <service-id>  -- kiểm tra logs của các container chạy
 docker info  -- lệnh này khả dụng node manager ở xem được địa chỉ ip các node manager ...
 ```
 
-# Thực hành docker stack
+# Thực hành docker swarm với stack
 - docker stack sẽ thay thế những lệnh trên để tạo từng service thì bây giờ đc mô tả vào 1 file và deploy trên mô trường production
 - giải thích file docker stack: [swarm-stack.yml](https://github.com/trantronghien/docker/raw/master/docker%20stack/swarm-stack.yml)
 
@@ -74,10 +74,7 @@ docker info  -- lệnh này khả dụng node manager ở xem được địa ch
         constraints: [node.role == manager]
 .....
 
-```
-
 ### Thực hành lệnh
-```
 # docker stack deploy -c <file_name.yml> <ten_service>, tạo cũng như update servise bằng stack 
 docker stack deploy -c swarm-stack.yml voteapp
 
@@ -96,5 +93,48 @@ docker stack deploy -c swarm-stack.yml voteapp
 # xóa tất cả các service bằng stack
 docker stack rm voteapp
 ```
-## Thực hành với Portainer để quản lý với vagrant
+
+***
+
+# Một số vấn đề gặp phải 
+## Vấn đề 1: Share Image
++ khi chạy docker stack với cấu hình 1 task nào đó được build từ dockerfile thì docker sẽ tự tạo image trên Registry của chính node đó. những node khác không có sẽ bị lỗi. khắc phục
++ Cách 1: là đẩy image đã build lên `Docker Hub` hoặc 1 `Private Registry(hub)`
++ Cách 2: Sử Dụng Local Registry với Docker Swarm
+```
+# Khởi tạo một dịch vụ registry
+docker service create --name registry --publish published=5000,target=5000 registry:2
+# Gán tag cho image với địa chỉ của registry cục bộ
+docker tag my-node-app:latest localhost:5000/my-node-app:latest
+# Push image lên registry cục bộ
+docker push localhost:5000/my-node-app:latest
+# Cấu hình file docker-stack.yml
+services:
+  app:
+    image: localhost:5000/my-node-app:latest
+```
+
++ Cách 3: Sử Dụng Lệnh docker save và docker load để Phân Phối Image Thủ Công
+```
+# B1: Export image từ node build
+docker save my-node-app:latest -o my-node-app.tar
+# B2: Copy file image (my-node-app.tar) sang các node khác
+# B3: Load image vào Docker trên các node khác
+docker load -i my-node-app.tar
+```
+
+## Vấn đề 2: Share và đồng bộ Dữ liệu giữa các node
++ trong docker swarm các task(container) trong các node(machine) khác nhau **không thể truy cập cùng một volume**. Giải pháp sử dụng volume loại **networked storage** hoặc **volume driver** hỗ trợ chia sẻ dữ liệu trên các node khác nhau.
+
+### Một số loại networked storage
++ NFS (Network File System)
++ SMB (Server Message Block)
++ GlusterFS
++ Portworx
++ Rex-Ray
+
+
+***
+
+# Thực hành với Portainer để quản lý với vagrant
 [link](https://github.com/trantronghien/docker/tree/master/vagrant)
