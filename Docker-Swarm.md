@@ -103,15 +103,31 @@ docker stack rm voteapp
 + Cách 2: Sử Dụng Local Registry với Docker Swarm
 ```
 # Khởi tạo một dịch vụ registry
-docker service create --name registry --publish published=5000,target=5000 registry:2
+docker service create --name registry --publish published=5000,target=5000 --constraint 'node.role == manager' registry:2
+Lệnh trên sẽ:
++ Tạo một dịch vụ tên là registry. 
++ với registry:2 là tên image sử dụng với version 2
++ Public cổng 5000, để các node khác trong Swarm có thể truy cập thông qua <manager-ip>:5000.
 # Gán tag cho image với địa chỉ của registry cục bộ
-docker tag my-node-app:latest localhost:5000/my-node-app:latest
+docker tag my-node-app:latest <manager-ip>:5000/my-node-app:latest
 # Push image lên registry cục bộ
-docker push localhost:5000/my-node-app:latest
+docker push <manager-ip>:5000/my-node-app:latest
 # Cấu hình file docker-stack.yml
 services:
   app:
-    image: localhost:5000/my-node-app:latest
+    image: <manager-ip>:5000/my-node-app:latest
+
+# Kiểm tra ở các node khác với lệnh pull image từ registry đc dk trên manager 
+docker pull <manager-ip>:5000/my-node-app:latest
+
+# thêm cấu hình cho daemon của từ node thêm insecure-registries
+/etc/docker/daemon.json
+{
+        ...
+        "insecure-registries": ["<manager-ip>:5000"]
+        ...
+}
+sudo systemctl restart docker   --> start lại docker
 ```
 
 + Cách 3: Sử Dụng Lệnh docker save và docker load để Phân Phối Image Thủ Công
@@ -132,6 +148,10 @@ docker load -i my-node-app.tar
 + GlusterFS
 + Portworx
 + Rex-Ray
+
+## Vấn đề 3: Tại sao các container trong Docker Swarm có thể sử dụng cùng một cổng mà không gặp xung đột?
++ Docker Swarm sử dụng cơ chế **Load Balancing, Virtual IP, và Overlay Network** để phân phối lưu lượng đến các task (container) khác nhau, cho phép các task trong cùng một service lắng nghe trên cùng một cổng mà không gây xung đột.
++ Khi chạy docker swarn service trên 3 node khác nhau thì truy cập bằng ip hoặc host của bất kỳ của node nào cũng được vì Docker Swarm tự phân phối nhờ Load Balancing.
 
 
 ***
