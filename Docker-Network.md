@@ -1,5 +1,13 @@
 # Network Driver
 +  Docker Network Drivers cung cấp implement giúp cho network hoạt động, nó đc chia thành 2 loại 
+
+## Một số tình huống:
++ làm sao có thể truy cập container A (global) từ các container khác mà không cùng mạng. Sử dụng **http://host.docker.internal:port_public_host**
+```
+Nếu trên cùng mạng brind khi chạy với lệnh docker mặc định không set network
+từ container A truy cập container B bằng http://host.docker.internal:port_public_host, với linux là http://IP_HOST:port_public_host
+```
+ 
 ##  Native Drivers: 
 + là phần native của Docker Engine và được cung cấp bởi Docker.
 ![](https://github.com/trantronghien/docker/blob/master/src/1_FfJVcH3h1h9vyh0dzUxHWQ.png?raw=true)
