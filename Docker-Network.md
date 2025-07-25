@@ -2,10 +2,12 @@
 +  Docker Network Drivers cung cấp implement giúp cho network hoạt động, nó đc chia thành 2 loại 
 
 ## Một số tình huống:
-+ làm sao có thể truy cập container A (global) từ các container khác mà không cùng mạng. Sử dụng **http://host.docker.internal:port_public_host**
++ mong muốn chạy 1 container A để các container khác mạng có thể kết nối được. Giải pháp là cho container A **join mạng bridge mặc định của docker** sau đó truy cập qua địa chỉ Gateway bridge mặc định của docker `host.docker.internal` và linux(`172.17.0.1`) là địa chỉ của
+
 ```
-Nếu trên cùng mạng brind khi chạy với lệnh docker mặc định không set network
-từ container A truy cập container B bằng http://host.docker.internal:port_public_host, với linux là http://IP_HOST:port_public_host
+- Cách 1: chạy lệnh docker run với không có tham số network mặc định sẽ được add vào mạng bridge 
+- Cách 2: trên docker compose thêm tham số `network_mode: bridge` 
+Sau khi chạy container B có thể truy cập container A bằng địa chỉ http://host.docker.internal:port_public_host, với linux là http://172.17.0.1:port_public_host
 ```
  
 ##  Native Drivers: 
