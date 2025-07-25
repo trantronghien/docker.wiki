@@ -2,14 +2,21 @@
 +  Docker Network Drivers cung cấp implement giúp cho network hoạt động, nó đc chia thành 2 loại 
 
 ## Một số tình huống:
-+ mong muốn chạy 1 container A để các container khác mạng có thể kết nối được. Giải pháp là cho container A **join mạng bridge mặc định của docker** sau đó truy cập qua địa chỉ **Gateway IP bridge** mặc định của docker `host.docker.internal` và linux(`172.17.0.1`)
++ Mong muốn chạy 1 container A để các container khác mạng có thể kết nối được. Giải pháp là cho container A **join mạng bridge mặc định của docker** sau đó truy cập qua địa chỉ **Gateway IP bridge** mặc định của docker `host.docker.internal` và linux(`172.17.0.1`)
 
 ```
 - Cách 1: chạy lệnh docker run với không có tham số network mặc định sẽ được add vào mạng bridge 
 - Cách 2: trên docker compose thêm tham số `network_mode: bridge` 
 Sau khi chạy container B có thể truy cập container A bằng địa chỉ http://host.docker.internal:port_public_host, với linux là http://172.17.0.1:port_public_host
 ```
- 
++ Mong muốn chỉ máy host và docker có thể truy cập với các port đã maping. Giải pháp là sử dụng địa chỉ **Loopback interface** để maping port
+
+```
+127.0.0.1:8080:80           --> địa chỉ loopback interface local chỉ máy local truy cập nội bộ
+0.0.0.0:8080:80 = 8080:80   --> mọi IP trong mạng đều có thể truy cập được
+192.168.1.10:8080:80  -->   mọi IP trong mạng cùng với card mạng có địa chỉ ip mới có thể truy cập
+```
+
 ##  Native Drivers: 
 + là phần native của Docker Engine và được cung cấp bởi Docker.
 ![](https://github.com/trantronghien/docker/blob/master/src/1_FfJVcH3h1h9vyh0dzUxHWQ.png?raw=true)
