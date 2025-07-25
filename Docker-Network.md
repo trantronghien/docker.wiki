@@ -2,7 +2,7 @@
 +  Docker Network Drivers cung cấp implement giúp cho network hoạt động, nó đc chia thành 2 loại 
 
 ## Một số tình huống:
-+ mong muốn chạy 1 container A để các container khác mạng có thể kết nối được. Giải pháp là cho container A **join mạng bridge mặc định của docker** sau đó truy cập qua địa chỉ Gateway bridge mặc định của docker `host.docker.internal` và linux(`172.17.0.1`) là địa chỉ của
++ mong muốn chạy 1 container A để các container khác mạng có thể kết nối được. Giải pháp là cho container A **join mạng bridge mặc định của docker** sau đó truy cập qua địa chỉ **Gateway IP bridge** mặc định của docker `host.docker.internal` và linux(`172.17.0.1`)
 
 ```
 - Cách 1: chạy lệnh docker run với không có tham số network mặc định sẽ được add vào mạng bridge 
